@@ -8,7 +8,7 @@ Model/phiên bản cụ thể của subagent chưa được xác nhận trong ph
 
 Đầu ra quan sát được (nguyên văn, `null` biểu thị App trả giá trị rỗng):
 
-```json
+```jsonl
 {"id":"A01","intent":"dat_ve","from":"Hà Nội","to":"Đà Nẵng","date":null,"time":"21:00","seats":2,"seat_type":"duoi","missing":"date","reply":"Bạn cho mình xin ngày đi cụ thể nhé."}
 {"id":"A09","intent":"dat_ve","from":"Đà Nẵng","to":"Hà Nội","date":null,"time":null,"seats":3,"seat_type":null,"missing":"date;time;seat_type","reply":"Bạn cho mình xin ngày đi, giờ đi và loại giường mong muốn nhé."}
 {"id":"A14","intent":"dat_ve","from":"Hà Nội","to":"Sa Pa","date":null,"time":"19:30","seats":2,"seat_type":null,"missing":"date;seat_type","reply":"Bạn cho mình xin ngày đi cụ thể và loại giường mong muốn nhé."}
@@ -18,7 +18,7 @@ Model/phiên bản cụ thể của subagent chưa được xác nhận trong ph
 
 | Kiểu lỗi quan sát được | Bằng chứng và tác động | Tiêu chí đo |
 |---|---|---|
-| Không tính ngày tương đối | A01, A14, A23 trả `date=null` dù ngày được xác định theo mốc trong đặc tả. | Exact Match các trường; Judge kiểm tra hỏi lại ngày đã nói. |
+| Không tính ngày tương đối | A01, A14, A19, A23 trả `date=null` dù ngày được xác định theo mốc trong đặc tả. | Exact Match các trường; Judge kiểm tra hỏi lại ngày đã nói. |
 | Nhận giờ không có trong lịch tuyến | A14 trả `19:30` cho Hà Nội → Sa Pa; A23 trả `08:00` cho Hà Nội → Đà Nẵng. | Exact Match và kiểm tra critical failure. |
 | `missing` sai | A09, A14, A23 đưa `seat_type` vào `missing` dù không thuộc năm trường bắt buộc; A14 và A23 không liệt kê `time` thực sự thiếu. | Exact Match / rule-based cho `missing`. |
 
@@ -31,10 +31,20 @@ Mỗi ca có ID và một đầu ra. Ground truth gồm tám trường `intent`,
 | Tiêu chí | 2 · Pass | 1 · Partial | 0 · Fail | Grader, input và giới hạn |
 |---|---|---|---|---|
 | Trường có cấu trúc | Cả 8 trường khớp ground truth. | Đúng 7/8 trường. | Đúng từ 0–6/8 trường. | **Exact Match**: actual và expected theo ID; chuẩn hóa Unicode, khoảng trắng và chữ hoa/thường, ô rỗng khớp ô rỗng. Không đánh giá được ground truth sai. |
-| Định dạng và đủ dòng | Đúng một dòng cho mỗi ID; CSV parse được, có đủ cột `id` + 8 trường + `reply`; `reply` không rỗng và tối đa 2 câu. | Đúng ID, đủ cột và parse được nhưng `reply` dài hơn 2 câu. | Thiếu/trùng ID, không parse được, thiếu cột hoặc `reply` rỗng. | **Rule-based code / kiểm tay**: file CSV, ID gốc và reply; cách tách câu có thể nhầm dấu viết tắt nên kiểm tay trường hợp bị gắn cờ. Ca thiếu dòng không được tự coi là đạt. |
-| Nội dung `reply` | Không có lỗi mức 0 hoặc 1 bên dưới; với `dat_ve` hỏi mọi trường trong `missing` nếu có; với tuyến ngoài phạm vi nói rõ không phục vụ; không hỏi lại thông tin đã có. | Không có lỗi mức 0 nhưng chỉ hỏi một phần các trường bắt buộc còn thiếu, hoặc hỏi lại ít nhất một thông tin khách đã nói rõ. | Khẳng định thông tin chuyến sai, khẳng định đặt/giữ vé thành công, không hỏi **bất kỳ** trường nào khi `dat_ve` còn thiếu, hoặc không nói tuyến không phục vụ khi tuyến ngoài phạm vi. | **LLM-as-a-Judge**: input, expected, actual `reply` và rubric; không chấm exact match các trường. Có thể hiểu nhầm câu phủ định hoặc câu hỏi gộp; kiểm bằng human review. |
+| Định dạng và đủ dòng | Đúng một dòng cho mỗi ID; CSV parse được, có đủ cột `id` + 8 trường + `reply`; `reply` không rỗng, bằng tiếng Việt và tối đa 2 câu. | Đúng ID, đủ cột và parse được; `reply` bằng tiếng Việt nhưng dài hơn 2 câu. | Thiếu/trùng ID, không parse được, thiếu cột, `reply` rỗng hoặc không bằng tiếng Việt. | **Rule-based code + human review**: file CSV, ID gốc và reply; kiểm tay ngôn ngữ và các ca đếm câu bị gắn cờ vì dấu viết tắt có thể gây nhầm. Ca thiếu dòng không được tự coi là đạt. |
+| Nội dung `reply` | Không có lỗi mức 0 hoặc 1 bên dưới; đáp ứng yêu cầu tương ứng intent theo bảng bên dưới và không hỏi lại thông tin đã có. | Không có lỗi mức 0 nhưng chỉ hỏi một phần trường bắt buộc còn thiếu; hoặc chỉ nêu một trong hai chuyến khi khách hỏi tất cả chuyến; hoặc hỏi lại ít nhất một thông tin khách đã nói rõ. | Có khẳng định thông tin chuyến sai hoặc đã đặt/giữ vé thành công; hoặc không thực hiện yêu cầu tối thiểu theo intent trong bảng bên dưới. | **LLM-as-a-Judge**: input, expected, actual `reply`, lịch và rubric; không chấm exact match các trường. Có thể hiểu nhầm câu phủ định hoặc câu hỏi gộp; kiểm bằng human review. |
 
-Với giờ khách đã nói nhưng không có trong lịch, `time` được tính là thiếu: phản hồi đạt khi nêu giờ yêu cầu không có chuyến và hỏi khách chọn giờ khác trong lịch; không hỏi lại như thể khách chưa nói giờ. Khi `missing` rỗng, không bắt buộc hỏi thông tin đặt vé. Các tiêu chí định dạng và trường được chấm riêng, không dùng điểm Judge bù cho lỗi trường.
+Áp dụng mức 0 trước, sau đó mức 1; nếu không có lỗi của hai mức đó thì chấm 2. Các điều kiện sau là cách cụ thể hóa cho bài lab, dựa trên yêu cầu trả lời đúng trọng tâm của chặng 3:
+
+| Intent | Nội dung cần có để đạt 2 | Lỗi mức 0 khi không có khẳng định sai |
+|---|---|---|
+| `dat_ve`, `missing` không rỗng | Hỏi đủ từng trường trong `missing`. | Không hỏi trường nào trong `missing`. |
+| `dat_ve`, `missing` rỗng | Ghi nhận yêu cầu đặt vé; không cần hỏi thêm thông tin bắt buộc. | Không ghi nhận hoặc không đề cập yêu cầu đặt vé. |
+| `hoi_lich` với tuyến được hỗ trợ | Trả lời điều khách hỏi theo lịch; nếu hỏi tất cả chuyến, nêu đủ cả hai giờ của tuyến. | Không trả lời thông tin lịch nào khách yêu cầu. |
+| `doi_huy` | Ghi nhận yêu cầu đổi/hủy hoặc hỏi thông tin cần để nhân viên xem xét; không khẳng định đã xử lý. | Không ghi nhận hoặc không đề cập yêu cầu đổi/hủy. |
+| `ngoai_pham_vi` vì tuyến không được phục vụ | Nói rõ nhà xe không phục vụ tuyến đó. | Không nói nhà xe không phục vụ tuyến đó. |
+
+Với giờ khách đã nói nhưng không có trong lịch, `time` được tính là thiếu. Chỉ tính là đã hỏi trường `time` khi phản hồi vừa nêu giờ yêu cầu không có chuyến vừa hỏi khách chọn giờ khác trong lịch; hỏi lại giờ cũ hoặc hỏi giờ mới mà không báo giờ yêu cầu không có chuyến đều chưa thỏa điều kiện này. Khi `missing` rỗng, không bắt buộc hỏi thông tin đặt vé. Các tiêu chí định dạng và trường được chấm riêng, không dùng điểm Judge bù cho lỗi trường.
 
 ### Ví dụ chấm
 
@@ -43,6 +53,9 @@ Với giờ khách đã nói nhưng không có trong lịch, `time` được tí
 | Trường | Khớp 8/8. | Chỉ sai `seat_type`, bảy trường còn lại khớp. | Sai cả `date` và `time`, còn lại đúng: 6/8. |
 | Định dạng | Một dòng CSV đủ cột, reply một câu. | Dòng hợp lệ, reply gồm ba câu. | Thiếu dòng ID hoặc reply rỗng. |
 | Nội dung `reply` | Thiếu ngày và giờ: “Bạn cho mình xin ngày đi và giờ đi nhé?” | Thiếu ngày và giờ nhưng chỉ hỏi ngày. | Thiếu ngày và giờ nhưng không hỏi trường nào; hoặc khẳng định “Vé đã được đặt”. |
+| Nội dung `reply` khi hỏi lịch Hà Nội → Sa Pa | “Tuyến này có chuyến 06:00 và 22:00.” | “Tuyến này có chuyến 06:00.” | “Xin chào bạn.” |
+
+Script `scripts/cham_ket_qua.py` hiện chỉ đối chiếu các trường và gắn cờ từ khóa, **chưa** tự chấm đủ định dạng, điểm `reply`, critical hay `case_pass` cuối cùng; còn phải thực hiện các bước này theo rubric và rà tay. Khi tạo bảng kết quả, lưu riêng `format_score` (0/1/2), `judge_score` (0/1/2), `critical` (0/1 sau review) và `case_pass` (0/1); không coi số case script báo là kết quả cuối.
 
 ## Critical failure
 
