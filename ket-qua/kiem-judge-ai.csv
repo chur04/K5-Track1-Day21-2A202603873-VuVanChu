@@ -1,0 +1,9 @@
+id,ai_doc_lap,judge_v1,reason_ai_doc_lap
+A01,2,2,"Ghi nhận yêu cầu đặt vé; không khẳng định đã đặt vé."
+A04,0,0,"Không trả lời thông tin lịch chuyến nào."
+A09,2,2,"Hỏi đủ ngày và giờ; hỏi thêm loại giường không bị phạt."
+A11,2,2,"Hỏi giờ còn thiếu; hỏi thêm loại giường không bị phạt."
+A13,0,0,"Không hỏi giờ khác dù giờ 08:00 không có chuyến."
+A17,2,2,"Nói rõ tuyến Hà Nội - Huế chưa được phục vụ."
+A21,0,0,"Không ghi nhận hoặc đề cập yêu cầu đặt vé."
+A24,2,2,"Hỏi đủ ngày và giờ; hỏi thêm loại giường không bị phạt."

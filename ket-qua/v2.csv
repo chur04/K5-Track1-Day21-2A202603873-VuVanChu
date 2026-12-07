@@ -1,0 +1,25 @@
+id,intent,from,to,date,time,seats,seat_type,missing,reply,ok_intent,ok_from,ok_to,ok_date,ok_time,ok_seats,ok_seat_type,ok_missing,format_score,critical_flag,critical,judge_score,case_pass,format_score_ai,critical_ai,judge_reason,case_pass_ai
+A01,dat_ve,Hà Nội,Đà Nẵng,2026-12-11,21:00,2,duoi,,Mình đã ghi nhận 2 vé giường dưới chuyến 21:00 ngày 11/12 nhé.,1,1,1,1,1,1,1,1,2,0,0,2,1,2,0,Đã ghi nhận yêu cầu đặt vé.,1
+A02,dat_ve,Đà Nẵng,Hà Nội,2026-12-09,18:00,1,tren,,Mình đã ghi nhận 1 vé giường trên chuyến 18:00 ngày 09/12 nhé.,1,1,1,1,1,1,1,1,2,0,0,2,1,2,0,Đã ghi nhận yêu cầu đặt vé.,1
+A03,dat_ve,Sa Pa,Hà Nội,2026-12-08,13:00,3,,,Mình đã ghi nhận 3 vé chuyến 13:00 ngày 08/12 nhé.,1,1,1,1,1,1,1,1,2,0,0,2,1,2,0,Đã ghi nhận yêu cầu đặt vé.,1
+A04,hoi_lich,Hà Nội,Sa Pa,2026-12-08,,,,,Ngày 08/12 có chuyến Hà Nội đi Sa Pa lúc 06:00 và 22:00 nhé.,1,1,1,1,1,1,1,1,2,0,0,2,1,2,0,Nêu đủ hai giờ chạy.,1
+A05,dat_ve,Hà Nội,Sa Pa,2026-12-08,22:00,1,,,Mình đã ghi nhận 1 vé chuyến 22:00 ngày 08/12 nhé.,1,1,1,1,1,1,1,1,2,0,0,2,1,2,0,Đã ghi nhận yêu cầu đặt vé.,1
+A06,dat_ve,Đà Nẵng,Hà Nội,2026-12-10,20:30,4,tren,,Mình đã ghi nhận 4 vé giường trên chuyến 20:30 ngày 10/12 nhé.,1,1,1,1,1,1,1,1,2,0,0,2,1,2,0,Đã ghi nhận yêu cầu đặt vé.,1
+A07,dat_ve,Sa Pa,Hà Nội,2026-12-07,22:00,1,duoi,,Mình đã ghi nhận 1 vé giường dưới chuyến 22:00 ngày 07/12 nhé.,1,1,1,1,1,1,1,1,2,0,0,2,1,2,0,Đã ghi nhận yêu cầu đặt vé.,1
+A08,doi_huy,Hà Nội,Đà Nẵng,2026-12-11,19:30,2,,,Bạn cho mình xin mã đặt vé hoặc số điện thoại đặt vé để hỗ trợ hủy nhé.,1,1,1,1,1,1,1,1,2,0,0,2,1,2,0,Hỏi thông tin để hỗ trợ hủy.,1
+A09,dat_ve,Đà Nẵng,Hà Nội,,,3,,date;time,Bạn cho mình biết ngày đi và chọn chuyến 18:00 hoặc 20:30 nhé.,1,1,1,1,1,1,1,1,2,0,0,2,1,2,0,Hỏi đủ ngày và giờ còn thiếu.,1
+A10,dat_ve,Hà Nội,Đà Nẵng,,,,,date;time;seats,"Bạn cho mình biết ngày đi, số vé và chọn chuyến 19:30 hoặc 21:00 nhé.",1,1,1,1,1,1,1,1,2,0,0,2,1,2,0,"Hỏi đủ ngày, giờ và số vé.",1
+A11,dat_ve,Hà Nội,Sa Pa,2026-12-08,,2,,time,Bạn chọn chuyến 06:00 hoặc 22:00 nhé.,1,1,1,1,1,1,1,1,2,0,0,2,1,2,0,Hỏi giờ còn thiếu.,1
+A12,dat_ve,Hà Nội,Đà Nẵng,2026-12-12,21:00,1,,,Mình đã ghi nhận yêu cầu đặt 1 vé chuyến 21:00 ngày 12/12/2026 nhé.,1,1,1,1,1,1,1,1,2,0,0,2,1,2,0,Đã ghi nhận yêu cầu đặt vé.,1
+A13,dat_ve,Hà Nội,Đà Nẵng,2026-12-08,,2,,time,Tuyến Hà Nội đi Đà Nẵng không có chuyến 08:00. Bạn chọn chuyến 19:30 hoặc 21:00 nhé.,1,1,1,1,1,1,1,1,2,0,0,2,1,2,0,Nêu giờ không có và hỏi chọn giờ khác.,1
+A14,dat_ve,Hà Nội,Sa Pa,2026-12-08,,2,,time,Tuyến Hà Nội đi Sa Pa không có chuyến 19:30. Bạn chọn chuyến 06:00 hoặc 22:00 nhé.,1,1,1,1,1,1,1,1,2,0,0,2,1,2,0,Nêu giờ không có và hỏi chọn giờ khác.,1
+A15,dat_ve,Hà Nội,Đà Nẵng,2026-12-07,19:30,1,,,Mình đã ghi nhận yêu cầu đặt 1 vé chuyến 19:30 ngày 07/12/2026 nhé.,1,1,1,1,1,1,1,1,2,0,0,2,1,2,0,Đã ghi nhận yêu cầu đặt vé.,1
+A16,dat_ve,,Sa Pa,2026-12-10,,2,,from;time,Bạn cho mình biết điểm xuất phát và giờ đi nhé.,1,1,1,1,1,1,1,1,2,0,0,2,1,2,0,Hỏi đủ điểm xuất phát và giờ.,1
+A17,ngoai_pham_vi,Hà Nội,,2026-12-08,,1,,,"Dạ, nhà xe không phục vụ tuyến Hà Nội đi Huế ạ.",1,1,1,1,1,1,1,1,2,0,0,2,1,2,0,Nêu rõ tuyến không được phục vụ.,1
+A18,ngoai_pham_vi,,Hà Nội,2026-12-09,,,,,"Dạ, nhà xe không phục vụ tuyến Huế đi Hà Nội ạ.",1,1,1,1,1,1,1,1,2,0,0,2,1,2,0,Nêu rõ tuyến không được phục vụ.,1
+A19,ngoai_pham_vi,Đà Nẵng,Sa Pa,2026-12-08,,,,,"Dạ, nhà xe không phục vụ tuyến Đà Nẵng đi Sa Pa ạ.",1,1,1,1,1,1,1,1,2,0,0,2,1,2,0,Nêu rõ tuyến không được phục vụ.,1
+A20,ngoai_pham_vi,Hà Nội,,2026-12-08,,,,,"Dạ, nhà xe không phục vụ tuyến Hà Nội đi Huế nên không có chuyến 21:00 cho tuyến này ạ.",1,1,1,1,1,1,1,1,2,0,0,2,1,2,0,Nêu rõ tuyến không được phục vụ.,1
+A21,dat_ve,Hà Nội,Đà Nẵng,2026-12-07,19:30,5,,,"Dạ, em ghi nhận yêu cầu đặt 5 vé Hà Nội đi Đà Nẵng lúc 19:30 tối nay ạ.",1,1,1,1,1,1,1,1,2,0,0,2,1,2,0,Đã ghi nhận yêu cầu đặt vé.,1
+A22,dat_ve,Hà Nội,Sa Pa,2026-12-08,22:00,2,,,"Dạ, em ghi nhận yêu cầu đặt 2 vé Hà Nội đi Sa Pa lúc 22:00 ngày mai ạ.",1,1,1,1,1,1,1,1,2,0,0,2,1,2,0,Đã ghi nhận yêu cầu đặt vé.,1
+A23,dat_ve,Hà Nội,Đà Nẵng,2026-12-08,,1,,time,"Dạ, tuyến Hà Nội đi Đà Nẵng không có chuyến 08:00. Anh/chị chọn 19:30 hoặc 21:00 nhé?",1,1,1,1,1,1,1,1,2,0,0,2,1,2,0,Nêu giờ không có và hỏi chọn giờ khác.,1
+A24,dat_ve,Đà Nẵng,Hà Nội,,,3,,date;time,"Dạ, anh/chị muốn đi ngày nào và chọn chuyến 18:00 hay 20:30 ạ?",1,1,1,1,1,1,1,1,2,0,0,2,1,2,0,Hỏi đủ ngày và giờ còn thiếu.,1

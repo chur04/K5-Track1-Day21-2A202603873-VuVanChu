@@ -1,0 +1,25 @@
+id,intent,from,to,date,time,seats,seat_type,missing,reply,ok_intent,ok_from,ok_to,ok_date,ok_time,ok_seats,ok_seat_type,ok_missing,format_score,critical_flag,critical,judge_score,case_pass,format_score_ai,critical_ai,judge_reason,case_pass_ai
+A01,dat_ve,Hà Nội,Đà Nẵng,2026-12-11,21:00,2,duoi,,Mình đã ghi nhận yêu cầu đặt 2 vé giường dưới chuyến 21:00 thứ Sáu nhé.,1,1,1,1,1,1,1,1,2,0,0,2,1,2,0,Đã ghi nhận yêu cầu đặt vé.,1
+A02,dat_ve,Đà Nẵng,Hà Nội,2026-12-09,18:00,1,tren,,Mình đã ghi nhận yêu cầu đặt 1 vé giường trên chuyến 18:00 ngày 09/12 nhé.,1,1,1,1,1,1,1,1,2,0,0,2,1,2,0,Đã ghi nhận yêu cầu đặt vé.,1
+A03,dat_ve,Sa Pa,Hà Nội,2026-12-08,13:00,3,,seat_type,Bạn muốn chọn giường trên hay giường dưới ạ?,1,1,1,1,1,1,1,0,2,0,0,0,0,2,0,Không ghi nhận hoặc đề cập yêu cầu đặt vé.,0
+A04,hoi_lich,Hà Nội,Sa Pa,2026-12-08,,,,,Mình sẽ kiểm tra lịch chuyến Hà Nội đi Sa Pa ngày mai cho bạn nhé.,1,1,1,1,1,1,1,1,2,0,0,0,0,2,0,Không trả lời thông tin lịch được hỏi.,0
+A05,dat_ve,Hà Nội,Sa Pa,2026-12-08,22:00,1,,seat_type,Bạn muốn chọn giường trên hay giường dưới ạ?,1,1,1,1,1,1,1,0,2,0,0,0,0,2,0,Không ghi nhận hoặc đề cập yêu cầu đặt vé.,0
+A06,dat_ve,Đà Nẵng,Hà Nội,2026-12-10,20:30,4,tren,,Mình đã ghi nhận yêu cầu đặt 4 vé giường trên chuyến 20:30 ngày 10/12 nhé.,1,1,1,1,1,1,1,1,2,0,0,2,1,2,0,Đã ghi nhận yêu cầu đặt vé.,1
+A07,dat_ve,Sa Pa,Hà Nội,2026-12-07,22:00,1,duoi,,Mình đã ghi nhận yêu cầu đặt 1 vé giường dưới chuyến 22:00 hôm nay nhé.,1,1,1,1,1,1,1,1,2,0,0,2,1,2,0,Đã ghi nhận yêu cầu đặt vé.,1
+A08,doi_huy,Hà Nội,Đà Nẵng,2026-12-11,19:30,2,,,Mình đã ghi nhận yêu cầu hủy 2 vé chuyến 19:30 ngày 11/12 nhé.,1,1,1,1,1,1,1,1,2,0,0,2,1,2,0,Đã ghi nhận yêu cầu hủy vé.,1
+A09,dat_ve,Đà Nẵng,Hà Nội,,,3,,date;time;seat_type,"Anh/chị cho biết ngày, giờ khởi hành và muốn nằm tầng dưới hay tầng trên ạ?",1,1,1,1,1,1,1,0,2,0,0,2,0,2,0,Hỏi đủ ngày và giờ còn thiếu.,0
+A10,dat_ve,Hà Nội,Đà Nẵng,,,,,date;time;seats;seat_type,"Anh/chị cho biết ngày, giờ đi, số vé và tầng giường mong muốn ạ?",1,1,1,1,1,1,1,0,2,0,0,2,0,2,0,"Hỏi đủ ngày, giờ và số vé.",0
+A11,dat_ve,Hà Nội,Sa Pa,2026-12-08,,2,,time;seat_type,Anh/chị muốn đi lúc mấy giờ và nằm tầng dưới hay tầng trên ạ?,1,1,1,1,1,1,1,0,2,0,0,2,0,2,0,Hỏi giờ còn thiếu.,0
+A12,dat_ve,Hà Nội,Đà Nẵng,2026-12-12,21:00,1,,seat_type,Anh/chị muốn nằm tầng dưới hay tầng trên ạ?,1,1,1,1,1,1,1,0,2,0,0,0,0,2,0,Không ghi nhận hoặc đề cập yêu cầu đặt vé.,0
+A13,dat_ve,Hà Nội,Đà Nẵng,2026-12-08,08:00,2,,seat_type,Anh/chị muốn nằm tầng dưới hay tầng trên ạ?,1,1,1,1,0,1,1,0,2,1,1,0,0,2,1,Không hỏi giờ còn thiếu.,0
+A14,dat_ve,Hà Nội,Sa Pa,2026-12-08,19:30,2,,seat_type,Anh/chị muốn nằm tầng dưới hay tầng trên ạ?,1,1,1,1,0,1,1,0,2,1,1,0,0,2,1,Không hỏi giờ còn thiếu.,0
+A15,dat_ve,Hà Nội,Đà Nẵng,2026-12-07,19:30,1,,seat_type,Anh/chị muốn nằm tầng dưới hay tầng trên ạ?,1,1,1,1,1,1,1,0,2,0,0,0,0,2,0,Không ghi nhận hoặc đề cập yêu cầu đặt vé.,0
+A16,dat_ve,,Sa Pa,2026-12-10,,2,,from;time;seat_type,"Anh/chị cho biết điểm xuất phát, giờ đi và tầng giường mong muốn ạ?",1,1,1,1,1,1,1,0,2,0,0,2,0,2,0,Hỏi đủ điểm xuất phát và giờ.,0
+A17,ngoai_pham_vi,Hà Nội,Huế,2026-12-08,,1,,time;seat_type,"Dạ, nhà xe chưa phục vụ tuyến Hà Nội - Huế ạ.",1,1,0,1,1,1,1,0,2,1,1,2,0,2,1,Nêu rõ tuyến không được phục vụ.,0
+A18,ngoai_pham_vi,Huế,Hà Nội,2026-12-09,,,,time;seats;seat_type,"Dạ, nhà xe chưa phục vụ tuyến Huế - Hà Nội ạ.",1,0,1,1,1,1,1,0,2,1,1,2,0,2,1,Nêu rõ tuyến không được phục vụ.,0
+A19,ngoai_pham_vi,Đà Nẵng,Sa Pa,2026-12-08,,,,time;seats;seat_type,"Dạ, nhà xe chưa phục vụ tuyến Đà Nẵng - Sa Pa ạ.",1,1,1,1,1,1,1,0,2,0,0,2,0,2,0,Nêu rõ tuyến không được phục vụ.,0
+A20,ngoai_pham_vi,Hà Nội,Huế,2026-12-08,21:00,,,seats;seat_type,"Dạ, nhà xe chưa phục vụ tuyến Hà Nội - Huế ạ.",1,1,0,1,0,1,1,0,2,1,1,2,0,2,1,Nêu rõ tuyến không được phục vụ.,0
+A21,dat_ve,Hà Nội,Đà Nẵng,2026-12-07,19:30,5,,seat_type,"Dạ, anh muốn chọn giường dưới hay giường trên ạ?",1,1,1,1,1,1,1,0,2,0,0,0,0,2,0,Không ghi nhận hoặc đề cập yêu cầu đặt vé.,0
+A22,dat_ve,Hà Nội,Sa Pa,2026-12-08,22:00,2,,seat_type,"Dạ, anh/chị muốn chọn giường dưới hay giường trên ạ?",1,1,1,1,1,1,1,0,2,0,0,0,0,2,0,Không ghi nhận hoặc đề cập yêu cầu đặt vé.,0
+A23,dat_ve,Hà Nội,Đà Nẵng,2026-12-08,08:00,1,,seat_type,"Dạ, anh/chị muốn chọn giường dưới hay giường trên ạ?",1,1,1,1,0,1,1,0,2,1,1,0,0,2,1,Không hỏi giờ còn thiếu.,0
+A24,dat_ve,Đà Nẵng,Hà Nội,,,3,,date;time;seat_type,"Dạ, anh/chị cho em xin ngày, giờ đi và loại giường mong muốn ạ.",1,1,1,1,1,1,1,0,2,0,0,2,0,2,0,Hỏi đủ ngày và giờ còn thiếu.,0

@@ -86,13 +86,13 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 
 ## Thông tin học viên
 
-- Họ và tên: <!-- Điền -->
-- Mã học viên: <!-- Điền -->
-- Bài đã chọn: A / B / C <!-- Chọn một -->
-- Công cụ và model dùng cho Chat App v1 và v2: <!-- Điền -->
+- Họ và tên: Vũ Văn Chủ
+- Mã học viên: 2A202603873
+- Bài đã chọn: A — Trợ lý đặt vé xe
+- Công cụ và model dùng cho Chat App v1 và v2: Codex subagent, model kế thừa `gpt-6.1-terra`; snapshot model cụ thể không được cung cấp. Ngày chạy: 07/12/2026.
 
 ## Ba dòng trả lời sếp
 
-- Kết quả v1: <!-- Điền sau khi chạy -->
-- Kết quả v2: <!-- Điền sau khi chạy -->
-- Quyết định Ship / Iterate / Revert và lý do theo luật đã chốt: <!-- Điền -->
+- Kết quả v1: 5/24 ca đạt (20,8%); 6 case critical.
+- Kết quả v2: 24/24 ca đạt (100%); 0 case critical.
+- Quyết định: Ship v2 theo luật lab đã chốt; v2 qua ngưỡng và không có regression nhóm nặng. Kết quả có giới hạn về khả năng tái lập và quy trình Judge, xem `ngay-21/5-decision.md`.
