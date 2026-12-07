@@ -4,7 +4,7 @@
 
 Ngày chạy: 07/12/2026. Chat App là Codex subagent trong cùng phiên; ba phiên mới độc lập dùng model `gpt-6.1-terra` kế thừa từ phiên cha, mỗi phiên nhận 8 input và prompt v1, không nhận ground truth hay rubric. ID model được đối chiếu từ metadata phiên cha tại thời điểm tạo subagent; snapshot model cụ thể không được cung cấp, hạn chế khả năng tái lập. Đầu ra được ghép theo ID tại `ket-qua/v1.csv`. Lượt vibe check ở chặng 3 là riêng, không tính vào bảng dưới.
 
-Dataset dùng để so sánh là bản 24 ca được lưu tại `2-dataset-v1.0.csv`; rubric đã được commit `32b0ea9` trước khi tạo `ket-qua/v1.csv`. Các cột `ok_*` là Exact Match; `critical_flag` là cờ tự động. Người học cho biết đã kiểm tra điểm AI và các cờ critical, không yêu cầu sửa; các cột `format_score`, `critical`, `case_pass` đã được điền theo kết quả được xác nhận. Người học chưa cung cấp mã của 5 dòng kiểm tay hoặc lý do chấm riêng cho từng reply.
+Dataset dùng để so sánh là bản 24 ca được lưu tại `2-dataset-v1.0.csv`; rubric đã được commit `32b0ea9` trước khi tạo `ket-qua/v1.csv`. Các cột `ok_*` là Exact Match; `critical_flag` là cờ tự động. Người học xác nhận đã xem toàn bộ 24 dòng kết quả v1, kiểm tra điểm AI và các cờ critical, không yêu cầu sửa; các cột `format_score`, `critical`, `case_pass` đã được điền theo kết quả được xác nhận. Người học chưa cung cấp lý do chấm riêng cho từng reply.
 
 ## Kết quả v1 trên 24 ca
 
@@ -54,8 +54,8 @@ AI đánh dấu A13, A14, A17, A18, A20, A23 theo rubric vì trường khác r�
 
 Theo yêu cầu người học “chấm hộ”, một AI độc lập đã chấm 8 reply v1 trước khi có điểm Judge. Sau đó người học xác nhận đã tự chấm 8 reply trước khi xem điểm AI và điểm giống AI. Do điểm AI và Judge khớp trên từng ca, điểm người–Judge khớp **8/8**; chi tiết tại `kiem-judge.md` và `ket-qua/kiem-judge-human.csv`. Người học xác nhận điểm giống AI, không cung cấp riêng tám số hoặc lý do từng ca.
 
-Judge chấm trong một phiên thấy cả reply v1 và v2 của mỗi ID, nên có nguy cơ bị ảnh hưởng khi so sánh; điểm này không chứng minh sự độc lập như chấm mù từng phiên bản. Phân bố điểm Judge: v1 có 14 điểm 2 và 10 điểm 0; v2 có **24 điểm 2**, vẫn cần chú ý nguy cơ chấm quá dễ. Người học cho biết đã kiểm tra chặng 4–5, nhưng chưa cung cấp mã 5 dòng kiểm tay; không ghi chi tiết đó như một kết quả đã được cung cấp.
+Judge chấm trong một phiên thấy cả reply v1 và v2 của mỗi ID, nên có nguy cơ bị ảnh hưởng khi so sánh; điểm này không chứng minh sự độc lập như chấm mù từng phiên bản. Phân bố điểm Judge: v1 có 14 điểm 2 và 10 điểm 0; v2 có **24 điểm 2**, vẫn cần chú ý nguy cơ chấm quá dễ. Người học xác nhận đã xem toàn bộ 24 dòng v1.
 
 Khi chạy thực tế, Judge dùng tiêu chí nội dung trong rubric nhưng yêu cầu trả một bảng gồm điểm và lý do của cả v1 lẫn v2 trên mỗi ID; bảng được chép thành `ket-qua/judge-ai.csv`. Đây là cách đóng gói khác với prompt Judge gốc yêu cầu một output cho mỗi lần chấm. Không có bằng chứng xác nhận Judge đã nhận đủ toàn bộ trường tham chiếu được gửi bổ sung trong lúc chạy; vì vậy cần thận trọng với điểm reply, đặc biệt là 24/24 điểm tối đa của v2.
 
-Trong lượt rà soát cuối, AI đối chiếu lại 5 dòng v1 A01, A04, A13, A17, A23 với snapshot, các cột Exact Match, cờ critical và điểm Judge; không phát hiện sai lệch trong các cột đã ghi. Đây là lượt kiểm của AI, không thay cho danh sách 5 dòng do người học tự kiểm.
+Trong lượt rà soát cuối, AI đối chiếu lại 5 dòng v1 A01, A04, A13, A17, A23 với snapshot, các cột Exact Match, cờ critical và điểm Judge; không phát hiện sai lệch trong các cột đã ghi. Đây là lượt kiểm riêng của AI; người học sau đó xác nhận đã xem toàn bộ 24 dòng v1.

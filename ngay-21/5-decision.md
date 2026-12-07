@@ -46,7 +46,7 @@ Hai bản chạy trong các phiên Codex subagent độc lập, cùng kế thừ
 
 **Quyết định cho bài lab: Ship v2 theo luật đã đặt.** V2 đạt 24/24 case, điểm reply 2,00/2 và 0 critical; không có regression nhóm nặng hoặc suy giảm tiêu chí chính. Người học xác nhận các điểm AI, 6 cờ critical của v1 và hai ca mới không cần sửa. Với 8 reply mẫu, người học xác nhận đã tự chấm trước khi xem điểm AI và kết quả giống AI; đối chiếu Judge đạt 8/8.
 
-Giới hạn: Judge cho mọi reply v2 điểm 2 và đã nhìn cả hai phiên bản cùng lúc; cách đóng gói đầu vào/đầu ra khác prompt gốc và chưa xác minh được Judge nhận đủ trường tham chiếu bổ sung. Người học xác nhận điểm chấm giống AI nhưng không cung cấp lý do riêng cho từng ca. Snapshot model không được cung cấp, và người học chưa nêu mã 5 dòng kiểm tay. Kết luận áp dụng cho bộ eval nhỏ của lab; cần đánh giá thêm trước khi xem đây là bằng chứng đủ cho 10.000 khách hàng.
+Giới hạn: Judge cho mọi reply v2 điểm 2 và đã nhìn cả hai phiên bản cùng lúc; cách đóng gói đầu vào/đầu ra khác prompt gốc và chưa xác minh được Judge nhận đủ trường tham chiếu bổ sung. Người học xác nhận đã xem toàn bộ 24 dòng v1 và điểm chấm giống AI nhưng không cung cấp lý do riêng cho từng ca. Snapshot model không được cung cấp. Kết luận áp dụng cho bộ eval nhỏ của lab; cần đánh giá thêm trước khi xem đây là bằng chứng đủ cho 10.000 khách hàng.
 
 ## Dataset v1.1 — ca bổ sung cho regression sau này
 
